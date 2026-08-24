@@ -5464,6 +5464,20 @@ body {
   }
 
 }
+/* ================================
+   CLOSING CONFIRMATION MODAL
+   ================================ */
+
+.closing-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+}
+
+.closing-confirmation-modal {
+  position: fixed;
+  z-index: 2001;
+}
 
 /* =========================================================
    APP LAYOUT
@@ -5701,7 +5715,7 @@ body {
 
     backdrop-filter: blur(14px);
 
-    z-index: 999;
+    z-index: 1000;
   }
 
   .mobile-nav-item {
@@ -5760,16 +5774,22 @@ body {
 
 @media (max-width: 360px) {
 
-  .mobile-bottom-nav {
-    left: 7px;
-    right: 7px;
-    bottom: 7px;
-
-    height: 58px;
-  }
+ .mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
 
   .mobile-nav-label {
     font-size: 7px;
   }
 
+}
+
+@media (max-width: 768px) {
+  .closing-page {
+    padding-bottom: 120px;
+  }
 }
