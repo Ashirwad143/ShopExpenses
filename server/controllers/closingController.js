@@ -11,14 +11,21 @@ const closeDay = async (req, res) => {
   try {
     const { date } = req.body;
 
-    // Get today's date range
+    console.log("========== CLOSE DAY ==========");
+    console.log("DATE FROM FRONTEND:", date);
+
     const { start, end } = getDayRange(date);
+
+    console.log("START:", start.toISOString());
+    console.log("END:", end.toISOString());
 
     // Check if already closed
     const existingClosing = await DailyClosing.findOne({
       userId: req.user._id,
       date: start,
     });
+
+    // ...remaining code
 
     if (existingClosing) {
       return res.status(409).json({

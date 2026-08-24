@@ -116,11 +116,17 @@ const Closing = () => {
     setError("");
     setSuccess("");
 
-    const response = await api.post("/closing", {
-      date: new Date().toISOString().split("T")[0],
-    });
+    const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+      }).format(new Date());
 
-    console.log("Closing response:", response.data);
+    console.log("Closing date being sent:", today);
+
+    const response = await api.post("/closing", {
+        date: today,
+  });
+  
+
 
     if (response.data.success) {
       setSuccess(

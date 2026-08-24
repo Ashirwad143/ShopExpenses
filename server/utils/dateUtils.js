@@ -1,17 +1,26 @@
-const getDayRange = (dateString) => {
-  const date = dateString
-    ? new Date(`${dateString}T00:00:00+05:30`)
-    : new Date();
+const getTodayIST = () => {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+  }).format(new Date());
+};
 
-  if (isNaN(date.getTime())) {
+const getDayRange = (dateString) => {
+  const date = dateString || getTodayIST();
+
+  const start = new Date(
+    `${date}T00:00:00+05:30`
+  );
+
+  const end = new Date(
+    `${date}T23:59:59.999+05:30`
+  );
+
+  if (
+    isNaN(start.getTime()) ||
+    isNaN(end.getTime())
+  ) {
     throw new Error("Invalid date");
   }
-
-  const start = new Date(date);
-  start.setHours(0, 0, 0, 0);
-
-  const end = new Date(date);
-  end.setHours(23, 59, 59, 999);
 
   return {
     start,
